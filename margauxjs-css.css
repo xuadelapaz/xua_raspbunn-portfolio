@@ -2,6 +2,8 @@
     --globe-color: black;
     --globe-height: 15px;
 
+    --border-each-box:none;
+
     --location-color: black;
     --location-height: 15px;
 
@@ -9,25 +11,27 @@
     --close-color-hover:pink;
     --close-color-active:grey;
 
-    --boxTextWrap-color:grey;
+    --boxTextWrap-color:white;
     --workText-color:white;
 
-    --new-box-bg:linear-gradient(to left,rgb(249, 181, 219), rgb(129, 103, 243));
-    --wait-box-bg:#004D1B;
-    --queue-box-bg:#47351F;
-    --wip-box-bg:#201F47;
+    --new-box-bg:#9E2F96;
+    --wait-box-bg:#9E2F96;
+    --queue-box-bg:#9E2F96;
+    --wip-box-bg:#9E2F96;
 
-    --new-item-nothing-bg:linear-gradient(to right,rgb(249, 181, 219), rgb(129, 103, 243));
-    --wait-item-nothing-bg:#083217;
-    --queue-item-nothing-bg:#372917;
-    --wip-item-nothing-bg:#28274e;
+    --new-item-nothing-bg:#61005a;
+    --wait-item-nothing-bg:#61005a;
+    --queue-item-nothing-bg:#61005a;
+    --wip-item-nothing-bg:#61005a;
 
     --new-item-nothing-color:rgb(255, 255, 255);
-    --wait-item-nothing-color:#238144;
-    --queue-item-nothing-color:#63513b;
-    --wip-item-nothing-color:#696794;
+    --wait-item-nothing-color:#9E2F96;
+    --queue-item-nothing-color:#9E2F96;
+    --wip-item-nothing-color:#9E2F96;
 
-    --message-img: url('image/titleCover.jpg');
+    --AlertFront-bg:#3a0736;
+
+    --message-img: url('image/Raspbunn_banner.jpg');
 }
 /*Pop Up*/
 .alertW{
@@ -48,7 +52,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: rgb(11, 11, 11);
+    background-color: var(--AlertFront-bg);
     
     overflow: hidden;
 
@@ -352,7 +356,7 @@
     margin: 25px;
 }
 .category p:first-child{
-    background-color: rgb(129, 103, 243);
+    background-color: var(--new-box-bg);
     padding: 10px;
     border-radius: 10px;
     margin: 15px;
@@ -376,7 +380,7 @@
     display: flex;
     justify-content: start;
     align-items: center;
-    border: solid 1px black;
+    border: solid 1px var(--border-each-box);
     border-radius: 10px;
     padding: 5px 10px 5px 10px;
   
@@ -415,7 +419,7 @@
 }
 
 .outerBoxItem{
-    border: solid 1px black;
+    border: solid 1px var(--border-each-box);
     color: white;
     margin: 10px 0px 10px 0px;
     border-radius: 10px;
@@ -433,7 +437,7 @@
 }
 
 .itemW{
-    color: var(--wait-item-nothing-color);
+    color: var(--new-item-nothing-color);
     background-color: var(--wait-item-nothing-bg) !important;
 }
 
@@ -441,14 +445,14 @@
     background-color: var(--queue-item-nothing-color) !important;
 }
 .itemQ{
-    color: var(--queue-item-nothing-color);
+    color: var(--new-item-nothing-color);
     background-color: var(--queue-item-nothing-bg);
 }
 .wipColor{
     background-color: var(--wip-item-nothing-color);
 }
 .itemWI{
-    color: var(--wip-item-nothing-color);
+    color: var(--new-item-nothing-color);
     background-color: var(--wip-item-nothing-bg);
 }
 /*.wipBox{
@@ -570,6 +574,7 @@
 .sidebar {
     position: sticky;   
     top: calc(100vh - 90%); 
+     z-index: 10; 
    
     align-self: center; 
     height: auto;
